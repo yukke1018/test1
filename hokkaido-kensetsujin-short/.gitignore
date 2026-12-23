@@ -1,0 +1,10 @@
+*.mp4
+*.jpg
+*.png
+caption.txt
+src/node_modules/
+src/package-lock.json
+src/raw/
+src/assets/
+src/frames/
+src/index.html

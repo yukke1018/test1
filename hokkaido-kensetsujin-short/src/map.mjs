@@ -1,0 +1,11 @@
+import fs from 'fs';import {feature,merge} from 'topojson-client';import {geoConicEqualArea,geoMercator,geoPath,geoArea} from 'd3-geo';
+const j=JSON.parse(fs.readFileSync('node_modules/jpn-atlas/japan/japan.json'));
+console.log(Object.keys(j.objects),j.objects.prefectures?.geometries.slice(0,2).map(g=>[g.id,g.properties,g.type]));
+const g=j.objects.prefectures.geometries.find(g=>String(g.id).padStart(2,'0')=='01');
+let f=feature(j,g);
+console.log('bbox raw',j.bbox,j.transform);
+const {geoIdentity}=await import('d3-geo');
+const proj=(j.bbox&&j.bbox[2]>200)?geoIdentity():geoMercator();
+proj.fitSize([600,480],f);const p=geoPath(proj);
+let d=p(f).replace(/(\d+\.\d)\d+/g,'$1');
+console.log(d.length,p.bounds(f));fs.writeFileSync('assets/hokkaido.txt',d);
