@@ -8,3 +8,7 @@ src/raw/
 src/assets/
 src/frames/
 src/index.html
+node_modules/
+package-lock.json
+frames/
+index.html
